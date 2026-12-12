@@ -39392,17 +39392,17 @@ THH:mm:ss.sss
         <emu-clause id="sec-unicodeescape" type="abstract operation">
           <h1>
             UnicodeEscape (
-              _codeUnit_: a code unit,
+              _char_: a code point or a code unit,
             ): a String
           </h1>
           <dl class="header">
             <dt>description</dt>
-            <dd>It represents _codeUnit_ as a Unicode escape sequence.</dd>
+            <dd>It represents _char_ as a four-digit hexadecimal Unicode escape sequence.</dd>
           </dl>
           <emu-alg>
-            1. Let _n_ be the numeric value of _codeUnit_.
+            1. Let _n_ be the numeric value of _char_.
             1. Assert: _n_ ≤ 0xFFFF.
-            1. Let _hex_ be the String representation of _n_, formatted as a lowercase hexadecimal number.
+            1. Let _hex_ be Number::toString(𝔽(_n_), 16).
             1. Return the string-concatenation of the code unit 0x005C (REVERSE SOLIDUS), *"u"*, and StringPad(_hex_, 4, *"0"*, ~start~).
           </emu-alg>
         </emu-clause>
@@ -48134,8 +48134,7 @@ THH:mm:ss.sss
             1. If _codePoint_ is listed in the “Code Point” column of <emu-xref href="#table-json-single-character-escapes"></emu-xref>, then
               1. Set _product_ to the string-concatenation of _product_ and the escape sequence for _codePoint_ as specified in the “Escape Sequence” column of the corresponding row.
             1. Else if _codePoint_ has a numeric value less than 0x0020 (SPACE) or _codePoint_ has the same numeric value as a leading surrogate or trailing surrogate, then
-              1. Let _unit_ be the code unit whose numeric value is the numeric value of _codePoint_.
-              1. Set _product_ to the string-concatenation of _product_ and UnicodeEscape(_unit_).
+              1. Set _product_ to the string-concatenation of _product_ and UnicodeEscape(_codePoint_).
             1. Else,
               1. Set _product_ to the string-concatenation of _product_ and UTF16EncodeCodePoint(_codePoint_).
           1. Set _product_ to the string-concatenation of _product_ and the code unit 0x0022 (QUOTATION MARK).
